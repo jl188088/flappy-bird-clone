@@ -1,0 +1,299 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp2
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            frappe.Height = 100;
+            frappe.Width = 90;
+            w1.Height = 390;
+            w2.Height = 450;
+            //w3.Height = 330;
+            //w4.Height = 240;
+            //w5.Height = 390; //450
+            //w6.Height = 240;
+            w1.Width = 150;
+            w2.Width = 150;
+            w3.Width = 150;
+            w4.Width = 150;
+            w5.Width = 150;
+            w6.Width = 150;
+            score.Location = new Point(this.Width / 2 - (score.Width / 2), 10);
+            motiv.Location = new Point(10, this.Height - 100);
+            start();
+
+        }
+        void start()
+        {
+            frappe.Height = 100;
+            frappe.Width = 90;
+            score.Text = "0";
+            Random r = new Random();
+            int rwh3 = 210 + r.Next(211);
+            int rwy4 = 210 + rwh3;
+            w1.Height = 240;
+            w2.Height = 330;
+            w3.Height = rwh3;
+            w4.Height = this.Height - rwh3;
+            int rwh5 = 210 + r.Next(211);
+            int rwy6 = 210 + rwh5;
+            w5.Height = rwh5;
+            w6.Height = this.Height - rwy6;
+            //Random r = new Random();
+            //int rw1 = r.Next(300);
+            //int rw2 = 390 + r.Next(300);
+            // 780 210 / 240
+            frappe.Location = new Point(60, 300);
+            w1.Location = new Point(210, -60);
+            w2.Location = new Point(210, 600);
+            w3.Location = new Point(750, -60);
+            w4.Location = new Point(750, rwy4);
+            w5.Location = new Point(1230, -60);
+            w6.Location = new Point(1230, rwy6);
+            motiv.Text = "My Highscore is 10. Can you beat it?";
+
+        }
+
+
+
+        private void walls_Tick_1(object sender, EventArgs e)
+        {
+            int wx1 = w1.Location.X;
+            int wy1 = w1.Location.Y;
+            int wx2 = w2.Location.X;
+            int wy2 = w2.Location.Y;
+            int wx3 = w3.Location.X;
+            int wy3 = w3.Location.Y;
+            int wx4 = w4.Location.X;
+            int wy4 = w4.Location.Y;
+            int wx5 = w5.Location.X;
+            int wy5 = w5.Location.Y;
+            int wx6 = w6.Location.X;
+            int wy6 = w6.Location.Y;
+            int pchange = 10;
+            w1.Location = new Point(wx1 - pchange, wy1);
+            w2.Location = new Point(wx2 - pchange, wy2);
+            w3.Location = new Point(wx3 - pchange, wy3);
+            w4.Location = new Point(wx4 - pchange, wy4);
+            w5.Location = new Point(wx5 - pchange, wy5);
+            w6.Location = new Point(wx6 - pchange, wy6);
+
+            if (wx1 + w1.Width <= 0)
+            {
+                Random r = new Random();
+                int rwh1 = 210 + r.Next(211);
+                int rwy2 = 210 + rwh1;
+                w1.Height = rwh1;
+                w1.Location = new Point(this.Width, wy1);
+            }
+            if (wx2 + w2.Width <= 0)
+            {
+                Random r = new Random();
+                int rwh1 = 210 + r.Next(211);
+                int rwy2 = 210 + rwh1;
+                w2.Height = this.Height - rwy2;
+                w2.Location = new Point(this.Width, rwy2);
+            }
+            if (wx3 + w3.Width <= 0)
+            {
+                Random r = new Random();
+                int rwh3 = 210 + r.Next(211);
+                int rwy4 = 210 + rwh3;
+                w3.Height = rwh3;
+                w3.Location = new Point(this.Width, wy3);
+            }
+            if (wx4 + w4.Width <= 0)
+            {
+                Random r = new Random();
+                int rwh3 = 210 + r.Next(211);
+                int rwy4 = 210 + rwh3;
+                w4.Height = this.Height - rwh3;
+                w4.Location = new Point(this.Width, rwy4);
+            }
+            if (wx5 + w5.Width <= 0)
+            {
+                Random r = new Random();
+                int rwh5 = 210 + r.Next(211);
+                int rwy6 = 210 + rwh5;
+                w5.Height = rwh5;
+                w5.Location = new Point(this.Width, wy5);
+            }
+            if (wx6 + w6.Width <= 0)
+            {
+                Random r = new Random();
+                int rwh5 = 210 + r.Next(211);
+                int rwy6 = 210 + rwh5;
+                w6.Height = this.Height - rwh5;
+                w6.Location = new Point(this.Width, rwy6);
+            }
+
+
+
+        }
+
+        private void collision_Tick_1(object sender, EventArgs e)
+        {
+            int wx1 = w1.Location.X;
+
+            int wy1 = w1.Location.Y;
+            int wx2 = w2.Location.X;
+            int wy2 = w2.Location.Y;
+            int wx3 = w3.Location.X;
+            int wy3 = w3.Location.Y;
+            int wx4 = w4.Location.X;
+            int wy4 = w4.Location.Y;
+            int wx5 = w5.Location.X;
+            int wy5 = w5.Location.Y;
+            int wx6 = w6.Location.X;
+            int wy6 = w6.Location.Y;
+
+            int wh1 = wy1 + w1.Height;
+            int wh2 = wy2 + w2.Height;
+            int wh3 = wy3 + w3.Height;
+            int wh4 = wy4 + w4.Height;
+            int wh5 = wy5 + w5.Height;
+            int wh6 = wy6 + w6.Height;
+
+            int ww1 = wx1 + w1.Width;
+            int ww2 = wx2 + w2.Width;
+            int ww3 = wx3 + w3.Width;
+            int ww4 = wx4 + w4.Width;
+            int ww5 = wx5 + w5.Width;
+            int ww6 = wx6 + w6.Width;
+
+            int fx = frappe.Location.X;
+            int fy = frappe.Location.Y;
+            int fw = fx + frappe.Width;
+            int fh = fy + frappe.Height;
+
+            if (((fx >= wx1) & (fh >= wy1) & (fy <= wh1) & (fx <= ww1)) |
+                ((fx >= wx2) & (fh >= wy2) & (fy <= wh2) & (fx <= ww2)) |
+                ((fx >= wx3) & (fh >= wy3) & (fy <= wh3) & (fx <= ww3)) |
+                ((fx >= wx4) & (fh >= wy4) & (fy <= wh4) & (fx <= ww4)) |
+                ((fx >= wx5) & (fh >= wy5) & (fy <= wh5) & (fx <= ww5)) |
+                ((fx >= wx6) & (fh >= wy6) & (fy <= wh6) & (fx <= ww6)))
+            {
+                start();
+            }
+            if (((fh <= wy1) & (fw >= wx1) & (fx <= ww1)) |
+                //((fh <= wy2) & (fw >= wx2) & (fx <= ww2))|
+                ((fh <= wy3) & (fw >= wx3) & (fx <= ww3)) |
+                //((fh <= wy4) & (fw >= wx4) & (fx <= ww4))|
+                ((fh <= wy5) & (fw >= wx5) & (fx <= ww5))
+                //((fh <= wy6) & (fw >= wx6) & (fx <= ww6))
+                )
+            {
+                start();
+            }
+
+            if (((fh >= wy2) & (fw >= wx2) & (fx <= ww2)) |
+                //((fh >= wy1) & (fw >= wx1) & (fx <= ww1))|
+                //((fh >= wy3) & (fw >= wx3) & (fx <= ww3))|
+                ((fh >= wy4) & (fw >= wx4) & (fx <= ww4)) |
+                //((fh >= wy5) & (fw >= wx5) & (fx <= ww5))|
+                ((fh >= wy6) & (fw >= wx6) & (fx <= ww6)))
+            {
+                start();
+            }
+            if (fy <= 0)
+            {
+                start();
+            }
+            if (fy >= this.Height)
+            {
+                start();
+            }
+            if ((fx == ww1) |
+                (fx == ww3) |
+                (fx == ww5))
+            {
+                int scoree = Int32.Parse(score.Text);
+                scoree++;
+                score.Text = "" + scoree;
+                if ((scoree >= 5) & (scoree <= 9))
+                {
+                    motiv.Text = "";
+
+                }
+                if ((scoree >= 10) & (scoree <= 15))
+                {
+                    motiv.Text = "Not bad.. But can you get to 30?";
+
+                }
+                if ((scoree >= 16) & (scoree <= 29))
+                {
+                    motiv.Text = "";
+
+                }
+                if ((scoree >= 30) & (scoree <= 35))
+                {
+                    motiv.Text = "Okayy I admit you're kinda good, but can you go higher than 62?";
+                }
+                if ((scoree >= 36) & (scoree <= 71))
+                {
+                    motiv.Text = "";
+                }
+                if ((scoree > 72) & (scoree <= 80))
+                {
+                    motiv.Text = "You did well but I think you reached your limit...";
+                }
+                if ((scoree >= 81) & (scoree <= 99))
+                {
+                    motiv.Text = "";
+                }
+                if (scoree >= 100)
+                {
+                    motiv.Text = "Congratulations you completed the game!. Go eat a Dairy Queen you deserve it!";
+                }
+            }
+        }
+
+        private void gravity_Tick_1(object sender, EventArgs e)
+        {
+            int fx = frappe.Location.X;
+            int fy = frappe.Location.Y;
+            frappe.Location = new Point(fx, fy + 3);
+        }
+
+        private void Form1_KeyDown_1(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Space)
+            {
+                int fx = frappe.Location.X;
+                int fy = frappe.Location.Y;
+                frappe.Location = new Point(fx, fy - 90);
+                frappe.Image = Properties.Resources.ppdown;
+            }
+        }
+
+        private void Form1_KeyUp_1(object sender, KeyEventArgs e)
+        {
+            frappe.Image = Properties.Resources.ppup;
+        }
+
+        private void frappe_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void w5_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
